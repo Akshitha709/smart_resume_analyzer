@@ -1,0 +1,6 @@
+[project]
+name = "smart-resume-analyzer"
+version = "1.0.0"
+
+[project.scripts]
+start = "python app.py"
