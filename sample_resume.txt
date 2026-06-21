@@ -1,0 +1,18 @@
+John Doe
+Email: john.doe@email.com | Phone: 9876543210
+
+SKILLS
+Python, Flask, Django, SQL, MySQL, Git, REST API, Pandas, NumPy, HTML, CSS, JavaScript, Bootstrap, Docker, Linux
+
+EXPERIENCE
+Python Developer Intern - ABC Tech (2023-2024)
+- Built REST APIs using Flask and Django
+- Worked with MySQL databases and Git version control
+- Developed data analysis scripts using Pandas and NumPy
+
+EDUCATION
+B.Tech Computer Science - XYZ University (2021-2025)
+
+PROJECTS
+- Smart Resume Analyzer using Flask and Bootstrap
+- E-commerce API with Django REST Framework

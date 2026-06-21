@@ -1,0 +1,143 @@
+/* Smart Resume Analyzer - Custom Styles */
+
+:root {
+    --primary-gradient: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+    --success-light: #d4edda;
+    --danger-light: #f8d7da;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    background-color: #f8f9fc;
+}
+
+main {
+    flex: 1;
+}
+
+.hero-section {
+    background: var(--primary-gradient);
+}
+
+.upload-area {
+    border: 2px dashed #dee2e6;
+    background: #fafbfc;
+    transition: border-color 0.3s, background 0.3s;
+}
+
+.upload-area:hover {
+    border-color: #667eea;
+    background: #f0f2ff;
+}
+
+.step-number {
+    width: 36px;
+    height: 36px;
+    background: var(--primary-gradient);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: bold;
+    flex-shrink: 0;
+}
+
+.eligibility-banner.eligible {
+    background: linear-gradient(135deg, #d4edda 0%, #c3e6cb 100%);
+}
+
+.eligibility-banner.not-eligible {
+    background: linear-gradient(135deg, #f8d7da 0%, #f5c6cb 100%);
+}
+
+.stat-card {
+    transition: transform 0.2s;
+}
+
+.stat-card:hover {
+    transform: translateY(-3px);
+}
+
+.stat-circle {
+    width: 100px;
+    height: 100px;
+    border-radius: 50%;
+    background: conic-gradient(#667eea calc(var(--percent, 0) * 1%), #e9ecef 0);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+}
+
+.stat-circle::before {
+    content: '';
+    width: 80px;
+    height: 80px;
+    background: white;
+    border-radius: 50%;
+    position: absolute;
+}
+
+.stat-value {
+    position: relative;
+    z-index: 1;
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: #667eea;
+}
+
+.skill-badge-found {
+    background-color: #e8f5e9;
+    color: #2e7d32;
+    font-size: 0.85rem;
+    padding: 0.5em 0.8em;
+}
+
+.skill-badge-matched {
+    background-color: #e3f2fd;
+    color: #1565c0;
+    font-size: 0.85rem;
+    padding: 0.5em 0.8em;
+}
+
+.skill-badge-missing {
+    background-color: #ffebee;
+    color: #c62828;
+    font-size: 0.85rem;
+    padding: 0.5em 0.8em;
+}
+
+.footer {
+    margin-top: auto;
+}
+
+.navbar-brand {
+    font-size: 1.2rem;
+}
+
+.card {
+    border-radius: 12px;
+}
+
+.card-header {
+    border-radius: 12px 12px 0 0 !important;
+}
+
+.btn-primary {
+    background: var(--primary-gradient);
+    border: none;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #5a6fd6 0%, #6a4190 100%);
+    border: none;
+}
+
+.form-select:focus,
+.form-control:focus {
+    border-color: #667eea;
+    box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+}

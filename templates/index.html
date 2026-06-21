@@ -1,0 +1,170 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-10">
+        <!-- Hero Section -->
+        <div class="hero-section text-center mb-5 p-5 rounded-4">
+            <h1 class="display-5 fw-bold text-white mb-3">
+                Smart Resume Analyzer
+            </h1>
+            <p class="lead text-white-50 mb-0">
+                Upload your resume, select a job role, and instantly discover your skill gaps
+                with personalized learning recommendations.
+            </p>
+        </div>
+
+        <div class="row g-4">
+            <!-- Upload Form -->
+            <div class="col-lg-7">
+                <div class="card shadow-sm border-0 h-100">
+                    <div class="card-header bg-white py-3">
+                        <h5 class="mb-0"><i class="bi bi-cloud-upload me-2 text-primary"></i>Analyze Your Resume</h5>
+                    </div>
+                    <div class="card-body p-4">
+                        <form action="{{ url_for('analyze') }}" method="post" enctype="multipart/form-data" id="analyzeForm">
+                            <div class="mb-4">
+                                <label for="resume" class="form-label fw-semibold">Upload Resume (PDF / DOCX)</label>
+                                <div class="upload-area p-4 text-center rounded-3" id="uploadArea">
+                                    <i class="bi bi-file-earmark-arrow-up display-4 text-primary mb-2"></i>
+                                    <p class="mb-2">Drag & drop your resume here or click to browse</p>
+                                    <input type="file" class="form-control" name="resume" id="resume"
+                                           accept=".pdf,.docx" required>
+                                    <small class="text-muted d-block mt-2">Max file size: 5 MB</small>
+                                    <div id="fileName" class="mt-2 text-success fw-semibold"></div>
+                                </div>
+                            </div>
+
+                            <div class="mb-4">
+                                <label for="job_role" class="form-label fw-semibold">Select Target Job Role</label>
+                                <select class="form-select form-select-lg" name="job_role" id="job_role" required>
+                                    <option value="" disabled selected>Choose a job role...</option>
+                                    {% for role in job_roles %}
+                                    <option value="{{ role }}">{{ role }}</option>
+                                    {% endfor %}
+                                </select>
+                            </div>
+
+                            <button type="submit" class="btn btn-primary btn-lg w-100" id="submitBtn">
+                                <i class="bi bi-search me-2"></i>Analyze Resume
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Info Panel -->
+            <div class="col-lg-5">
+                <div class="card shadow-sm border-0 mb-4">
+                    <div class="card-header bg-white py-3">
+                        <h5 class="mb-0"><i class="bi bi-info-circle me-2 text-primary"></i>How It Works</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="step-item d-flex mb-3">
+                            <div class="step-number me-3">1</div>
+                            <div>
+                                <strong>Upload Resume</strong>
+                                <p class="text-muted mb-0 small">Upload your resume in PDF or DOCX format.</p>
+                            </div>
+                        </div>
+                        <div class="step-item d-flex mb-3">
+                            <div class="step-number me-3">2</div>
+                            <div>
+                                <strong>Select Job Role</strong>
+                                <p class="text-muted mb-0 small">Choose the role you want to apply for.</p>
+                            </div>
+                        </div>
+                        <div class="step-item d-flex mb-3">
+                            <div class="step-number me-3">3</div>
+                            <div>
+                                <strong>Skill Extraction</strong>
+                                <p class="text-muted mb-0 small">AI-powered analysis extracts your skills.</p>
+                            </div>
+                        </div>
+                        <div class="step-item d-flex">
+                            <div class="step-number me-3">4</div>
+                            <div>
+                                <strong>Get Results</strong>
+                                <p class="text-muted mb-0 small">See eligibility status and learning recommendations.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="card shadow-sm border-0">
+                    <div class="card-header bg-white py-3">
+                        <h5 class="mb-0"><i class="bi bi-briefcase me-2 text-primary"></i>Available Roles</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="d-flex flex-wrap gap-2">
+                            {% for role in job_roles %}
+                            <span class="badge bg-light text-dark border">{{ role }}</span>
+                            {% endfor %}
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Recent Analyses -->
+        {% if recent_analyses %}
+        <div class="card shadow-sm border-0 mt-4">
+            <div class="card-header bg-white py-3">
+                <h5 class="mb-0"><i class="bi bi-clock-history me-2 text-primary"></i>Recent Analyses</h5>
+            </div>
+            <div class="card-body p-0">
+                <div class="table-responsive">
+                    <table class="table table-hover mb-0">
+                        <thead class="table-light">
+                            <tr>
+                                <th>File</th>
+                                <th>Job Role</th>
+                                <th>Match</th>
+                                <th>Status</th>
+                                <th>Date</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            {% for item in recent_analyses %}
+                            <tr>
+                                <td>{{ item.filename }}</td>
+                                <td>{{ item.job_role }}</td>
+                                <td>{{ item.match_percentage }}%</td>
+                                <td>
+                                    {% if item.is_eligible %}
+                                    <span class="badge bg-success">Eligible</span>
+                                    {% else %}
+                                    <span class="badge bg-danger">Not Eligible</span>
+                                    {% endif %}
+                                </td>
+                                <td><small>{{ item.created_at }}</small></td>
+                            </tr>
+                            {% endfor %}
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
+
+{% block scripts %}
+<script>
+    const fileInput = document.getElementById('resume');
+    const fileNameDiv = document.getElementById('fileName');
+    const submitBtn = document.getElementById('submitBtn');
+
+    fileInput.addEventListener('change', function() {
+        if (this.files.length > 0) {
+            fileNameDiv.textContent = 'Selected: ' + this.files[0].name;
+        }
+    });
+
+    document.getElementById('analyzeForm').addEventListener('submit', function() {
+        submitBtn.disabled = true;
+        submitBtn.innerHTML = '<span class="spinner-border spinner-border-sm me-2"></span>Analyzing...';
+    });
+</script>
+{% endblock %}

@@ -1,0 +1,161 @@
+{% extends "base.html" %}
+
+{% block title %}Analysis Results - Smart Resume Analyzer{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-10">
+        <div class="d-flex justify-content-between align-items-center mb-4">
+            <h2 class="mb-0"><i class="bi bi-clipboard-data me-2"></i>Analysis Results</h2>
+            <a href="{{ url_for('home') }}" class="btn btn-outline-primary">
+                <i class="bi bi-arrow-left me-1"></i>Analyze Another
+            </a>
+        </div>
+
+        <!-- Eligibility Banner -->
+        <div class="card border-0 shadow-sm mb-4 eligibility-banner {% if result.is_eligible %}eligible{% else %}not-eligible{% endif %}">
+            <div class="card-body p-4 text-center">
+                {% if result.is_eligible %}
+                <i class="bi bi-check-circle-fill display-3 text-success mb-3"></i>
+                <h3 class="text-success fw-bold">You Are ELIGIBLE!</h3>
+                {% else %}
+                <i class="bi bi-x-circle-fill display-3 text-danger mb-3"></i>
+                <h3 class="text-danger fw-bold">Not Yet Eligible</h3>
+                {% endif %}
+                <p class="lead mb-2">{{ result.eligibility_message }}</p>
+                <p class="text-muted mb-0">
+                    Resume: <strong>{{ filename }}</strong> &nbsp;|&nbsp;
+                    Target Role: <strong>{{ result.job_role }}</strong>
+                </p>
+            </div>
+        </div>
+
+        <!-- Match Score -->
+        <div class="row g-4 mb-4">
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm h-100 stat-card">
+                    <div class="card-body text-center p-4">
+                        <div class="stat-circle mx-auto mb-3" data-percent="{{ result.match_percentage }}">
+                            <span class="stat-value">{{ result.match_percentage }}%</span>
+                        </div>
+                        <h6 class="text-muted">Skill Match Score</h6>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm h-100 stat-card">
+                    <div class="card-body text-center p-4">
+                        <div class="display-4 fw-bold text-success">{{ result.matched_count }}</div>
+                        <h6 class="text-muted">Skills Matched</h6>
+                        <small class="text-muted">out of {{ result.total_required }} required</small>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="card border-0 shadow-sm h-100 stat-card">
+                    <div class="card-body text-center p-4">
+                        <div class="display-4 fw-bold text-danger">{{ result.missing_required|length }}</div>
+                        <h6 class="text-muted">Skills Missing</h6>
+                        <small class="text-muted">need to learn</small>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row g-4">
+            <!-- Skills Found in Resume -->
+            <div class="col-lg-6">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-header bg-success text-white py-3">
+                        <h5 class="mb-0"><i class="bi bi-check2-all me-2"></i>Skills Found in Your Resume</h5>
+                    </div>
+                    <div class="card-body">
+                        {% if result.resume_skills %}
+                        <div class="d-flex flex-wrap gap-2">
+                            {% for skill in result.resume_skills %}
+                            <span class="badge skill-badge-found">{{ skill }}</span>
+                            {% endfor %}
+                        </div>
+                        {% else %}
+                        <p class="text-muted mb-0">No recognizable skills found in resume.</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Matched Required Skills -->
+            <div class="col-lg-6">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-header bg-primary text-white py-3">
+                        <h5 class="mb-0"><i class="bi bi-star me-2"></i>Matched Required Skills</h5>
+                    </div>
+                    <div class="card-body">
+                        {% if result.matched_required %}
+                        <div class="d-flex flex-wrap gap-2">
+                            {% for skill in result.matched_required %}
+                            <span class="badge skill-badge-matched">{{ skill }}</span>
+                            {% endfor %}
+                        </div>
+                        {% else %}
+                        <p class="text-muted mb-0">No required skills matched yet.</p>
+                        {% endif %}
+
+                        {% if result.matched_optional %}
+                        <hr>
+                        <h6 class="text-muted">Bonus Skills Matched:</h6>
+                        <div class="d-flex flex-wrap gap-2">
+                            {% for skill in result.matched_optional %}
+                            <span class="badge bg-info text-dark">{{ skill }}</span>
+                            {% endfor %}
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Missing Skills -->
+            <div class="col-lg-6">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-header bg-danger text-white py-3">
+                        <h5 class="mb-0"><i class="bi bi-exclamation-triangle me-2"></i>Missing Required Skills</h5>
+                    </div>
+                    <div class="card-body">
+                        {% if result.missing_required %}
+                        <div class="d-flex flex-wrap gap-2">
+                            {% for skill in result.missing_required %}
+                            <span class="badge skill-badge-missing">{{ skill }}</span>
+                            {% endfor %}
+                        </div>
+                        {% else %}
+                        <p class="text-success mb-0 fw-semibold">Great! You have all required skills!</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Learning Recommendations -->
+            <div class="col-lg-6">
+                <div class="card border-0 shadow-sm h-100">
+                    <div class="card-header bg-warning py-3">
+                        <h5 class="mb-0"><i class="bi bi-lightbulb me-2"></i>Learning Recommendations</h5>
+                    </div>
+                    <div class="card-body">
+                        {% if result.learning_recommendations %}
+                        <div class="list-group list-group-flush">
+                            {% for item in result.learning_recommendations %}
+                            <div class="list-group-item px-0">
+                                <strong class="text-primary">{{ item.skill }}</strong>
+                                <p class="mb-0 small text-muted">{{ item.recommendation }}</p>
+                            </div>
+                            {% endfor %}
+                        </div>
+                        {% else %}
+                        <p class="text-success mb-0">No recommendations needed — you're job-ready!</p>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
