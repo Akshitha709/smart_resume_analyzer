@@ -1,0 +1,27 @@
+============================================================
+  SHARE THESE LINKS WITH OTHERS
+============================================================
+
+BEST - Share with ANY laptop/phone (anywhere in world):
+  https://conclusion-chose-dennis-beneficial.trycloudflare.com
+
+SAME WiFi ONLY - Other laptop on same network:
+  http://192.168.31.54:5000
+
+YOUR LAPTOP ONLY:
+  http://127.0.0.1:5000
+
+============================================================
+  HOW TO SHARE
+============================================================
+1. Copy the ONLINE link above
+2. Send via WhatsApp / email / message to your friend
+3. They open it in Chrome or any browser
+4. Keep your laptop ON and Flask + tunnel running
+
+============================================================
+  TO START AGAIN LATER
+============================================================
+  Double-click: START_ALL_LINKS.bat
+
+============================================================
